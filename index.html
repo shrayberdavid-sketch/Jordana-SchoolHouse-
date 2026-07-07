@@ -48,10 +48,9 @@ header{
   border-bottom:1px solid rgba(58,50,48,.06);
 }
 .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
-.brand{display:flex;align-items:center;gap:.6rem;font-size:1.35rem;color:var(--ink);text-decoration:none}
-.brand .dot{width:38px;height:38px;border-radius:50%;background:
-  radial-gradient(circle at 30% 30%,var(--sun),var(--coral) 70%);
-  box-shadow:0 4px 12px rgba(233,106,74,.35);flex:none}
+.brand{display:flex;align-items:center;gap:.6rem;font-size:1.55rem;color:var(--ink);text-decoration:none}
+.brand .house{height:52px;width:auto;display:block}
+footer .brand .house{height:46px}
 .brand small{display:block;font-family:'Nunito';font-weight:600;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sky-deep)}
 nav ul{display:flex;gap:.35rem;list-style:none;align-items:center}
 nav a{
@@ -147,6 +146,37 @@ section{padding:clamp(3.5rem,7vw,6rem) 0}
 .quote p{font-family:'Fredoka';font-weight:500;font-size:clamp(1.4rem,3.2vw,2.1rem);line-height:1.3;max-width:24ch;margin:0 auto}
 .quote span{display:block;margin-top:1.2rem;font-family:'Nunito';font-weight:700;font-size:1rem;opacity:.9}
 
+/* TESTIMONIALS */
+.testi-carousel{position:relative}
+.testi-grid{
+  display:grid;grid-auto-flow:column;
+  grid-auto-columns:calc((100% - 3rem)/4);
+  gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;padding:.4rem;margin:-.4rem;
+  scrollbar-width:none;-ms-overflow-style:none;
+}
+.testi-grid::-webkit-scrollbar{display:none}
+.testi{border-radius:var(--radius);padding:1.6rem 1.4rem;color:var(--white);box-shadow:var(--shadow);display:flex;flex-direction:column;text-align:center;scroll-snap-align:start}
+.testi p{font-weight:700;font-size:.98rem;line-height:1.5;margin-bottom:1rem;flex:1}
+.testi cite{font-family:'Fredoka';font-weight:600;font-style:normal;font-size:.95rem;opacity:.95}
+.testi:nth-child(8n+1){background:var(--leaf)}
+.testi:nth-child(8n+2){background:#3FBFB0}
+.testi:nth-child(8n+3){background:#E93EAE}
+.testi:nth-child(8n+4){background:var(--coral)}
+.testi:nth-child(8n+5){background:var(--sky)}
+.testi:nth-child(8n+6){background:#F26D5B}
+.testi:nth-child(8n+7){background:#B58BC4}
+.testi:nth-child(8n+0){background:#4FBF9A}
+.testi-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;background:var(--white);box-shadow:var(--shadow);display:grid;place-items:center;transition:transform .18s,box-shadow .18s}
+.testi-nav:hover{transform:translateY(-50%) scale(1.08);box-shadow:var(--shadow-lg)}
+.testi-nav svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.testi-nav.prev{left:-10px}
+.testi-nav.next{right:-10px}
+@media(max-width:860px){.testi-nav{display:none}}
+.testi-news{text-align:center;margin-top:1.8rem}
+.testi-news a{display:inline-flex;align-items:center;gap:.4rem;font-family:'Fredoka';font-weight:600;font-size:1.02rem;color:var(--sky-deep);text-decoration:none;padding:.55rem 1.1rem;border-radius:999px;background:var(--white);box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s}
+.testi-news a:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+
 /* GALLERY */
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
 .gallery img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:1;object-fit:cover;transition:transform .2s}
@@ -193,8 +223,9 @@ footer p{font-size:.9rem}
   .hero-photo{order:-1}
   .facts{grid-template-columns:1fr 1fr}
   .cards,.gallery{grid-template-columns:1fr 1fr}
+  .testi-grid{grid-auto-columns:calc((100% - 1rem)/2)}
 }
-@media(max-width:520px){.facts,.cards,.gallery{grid-template-columns:1fr}}
+@media(max-width:520px){.facts,.cards,.gallery{grid-template-columns:1fr}.testi-grid{grid-auto-columns:88%}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 :focus-visible{outline:3px solid var(--coral-deep);outline-offset:3px;border-radius:6px}
 
@@ -205,7 +236,7 @@ footer p{font-size:.9rem}
 <header>
   <div class="wrap nav">
     <a class="brand" href="index.html">
-      <span class="dot" aria-hidden="true"></span>
+      <img class="house" src="house.avif" alt="" aria-hidden="true">
       <span>Morah Jordana's<small>Schoolhouse · Riverdale</small></span>
     </a>
     <button class="menu-btn" aria-label="Menu" aria-expanded="false">
@@ -280,6 +311,55 @@ footer p{font-size:.9rem}
     </div>
   </section>
 
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kick">Kind Words</span>
+        <h2>What families say</h2>
+        <p>A few notes from the parents whose children have grown up in our schoolhouse family.</p>
+      </div>
+      <div class="testi-carousel">
+      <button class="testi-nav prev" aria-label="Previous testimonials"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="testi-grid" id="testiTrack" tabindex="0" aria-label="Family testimonials, scrollable">
+        <blockquote class="testi">
+          <p>"Thank you for creating the special environment that allowed our daughter to thrive. We feel so blessed knowing she was in such great hands."</p>
+          <cite>— T.B. 2015–2016</cite>
+        </blockquote>
+        <blockquote class="testi">
+          <p>"Our child has grown and thrived in every way, and we know so much of it has been because of the love, care and thoughtfulness of your school."</p>
+          <cite>— T.A. 2016–2018</cite>
+        </blockquote>
+        <blockquote class="testi">
+          <p>"Our daughter had such a beautiful transition this year and so much is due to how comfortable and loved you all made her feel. Thank you!"</p>
+          <cite>— J.A. 2017–2018</cite>
+        </blockquote>
+        <blockquote class="testi">
+          <p>"The warmth, love, patience and gentle nature at the schoolhouse is truly a gift. Our children have blossomed under your care."</p>
+          <cite>— S.F. 2015–2018</cite>
+        </blockquote>
+        <blockquote class="testi">
+          <p>"Our son is so happy when he comes home after a day at the schoolhouse…Thank you for the amazing program you designed and run and for the special care you give each child!"</p>
+          <cite>— E.B. 2014–2015</cite>
+        </blockquote>
+        <blockquote class="testi">
+          <p>"Words cannot express how thankful we are that we found you. From his first day of school through today, you have shaped who our son has become."</p>
+          <cite>— E.R. 2013–2016</cite>
+        </blockquote>
+        <blockquote class="testi">
+          <p>"We cannot thank you enough for all the love, care and nurturing that you have provided. You open your home as a warm and happy place for our children to come to every day."</p>
+          <cite>— D.C. 2017–2018</cite>
+        </blockquote>
+        <blockquote class="testi">
+          <p>"I am 100% positive that our child has developed so quickly because of the amazing environment and always showered with so much attention and love."</p>
+          <cite>— A.G. 2016–2017</cite>
+        </blockquote>
+      </div>
+      <button class="testi-nav next" aria-label="Next testimonials"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <p class="testi-news"><a href="https://www.nytimes.com/2018/01/19/realestate/the-day-care-downstairs.html" target="_blank" rel="noopener">📰 Read about us in The New York Times →</a></p>
+    </div>
+  </section>
+
   <section class="tint cta-banner">
     <div class="wrap">
       <div class="box">
@@ -293,7 +373,7 @@ footer p{font-size:.9rem}
 
 <footer>
   <div class="wrap">
-    <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span> Morah Jordana's Schoolhouse</a>
+    <a class="brand" href="index.html"><img class="house" src="house.avif" alt="" aria-hidden="true"> Morah Jordana's Schoolhouse</a>
     <nav>
       <a href="about.html">About</a>
       <a href="approach.html">Our Approach</a>
@@ -316,6 +396,27 @@ if(btn&&menu){
   menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
     menu.classList.remove('open');btn.setAttribute('aria-expanded','false');
   }));
+}
+
+/* Testimonials carousel */
+const track=document.getElementById('testiTrack');
+if(track){
+  const step=()=>track.querySelector('.testi').offsetWidth+16;
+  const atEnd=()=>track.scrollLeft+track.clientWidth>=track.scrollWidth-4;
+  document.querySelector('.testi-nav.prev')?.addEventListener('click',()=>track.scrollBy({left:-step(),behavior:'smooth'}));
+  document.querySelector('.testi-nav.next')?.addEventListener('click',()=>track.scrollBy({left:step(),behavior:'smooth'}));
+
+  const reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let timer;
+  const advance=()=>{
+    if(atEnd()){track.scrollTo({left:0,behavior:'smooth'});}
+    else{track.scrollBy({left:step(),behavior:'smooth'});}
+  };
+  const start=()=>{if(!reduce)timer=setInterval(advance,4500);};
+  const stop=()=>clearInterval(timer);
+  start();
+  ['mouseenter','focusin','touchstart','pointerdown'].forEach(e=>track.addEventListener(e,stop));
+  ['mouseleave','focusout'].forEach(e=>track.addEventListener(e,start));
 }
 
 </script>
