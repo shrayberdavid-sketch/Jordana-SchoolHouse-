@@ -167,6 +167,24 @@ section{padding:clamp(3.5rem,7vw,6rem) 0}
 .map-side{background:var(--white);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow)}
 .map-side iframe{width:100%;height:100%;min-height:340px;border:0;display:block}
 
+/* CONTACT FORM */
+.form-card{background:var(--white);border-radius:var(--radius-lg);padding:clamp(1.8rem,4vw,2.8rem);box-shadow:var(--shadow);max-width:680px;margin-inline:auto}
+.form-card h2{font-size:clamp(1.8rem,4vw,2.4rem);margin-bottom:.4rem}
+.form-card > p{color:var(--ink-soft);margin-bottom:1.2rem}
+.tour-note{display:flex;align-items:center;gap:.6rem;background:#FFF1D6;color:var(--ink);border-radius:14px;padding:.75rem 1rem;font-weight:700;font-size:.95rem;margin-bottom:1.5rem}
+.tour-note span{font-size:1.25rem;flex:none}
+.contact-form{display:grid;gap:1.1rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.field{display:flex;flex-direction:column;gap:.4rem}
+.field label{font-weight:700;font-size:.92rem}
+.field input,.field textarea{font-family:inherit;font-size:1rem;color:var(--ink);background:var(--cream);border:2px solid rgba(58,50,48,.10);border-radius:14px;padding:.75rem .9rem;transition:border-color .18s,background .18s}
+.field textarea{resize:vertical;min-height:130px}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--sky-deep);background:var(--white)}
+.form-status{font-weight:700;border-radius:14px;padding:.8rem 1rem;display:none;margin:0}
+.form-status.ok{display:block;background:#EAF6E0;color:#3f7a1e}
+.form-status.err{display:block;background:#FFE0D8;color:var(--coral-deep)}
+.contact-form button{justify-self:start}
+
 /* CTA BANNER */
 .cta-banner{text-align:center}
 .cta-banner .box{background:var(--white);border-radius:var(--radius-lg);padding:clamp(2.2rem,5vw,3.5rem);box-shadow:var(--shadow)}
@@ -188,7 +206,7 @@ footer p{font-size:.9rem}
   nav a{padding:.85rem 1rem}
   .cta{text-align:center;margin-top:.4rem}
   .menu-btn{display:block}
-  .hero-grid,.split,.contact-grid{grid-template-columns:1fr}
+  .hero-grid,.split,.contact-grid,.form-row{grid-template-columns:1fr}
   .split.rev .txt{order:0}
   .hero-photo{order:-1}
   .facts{grid-template-columns:1fr 1fr}
@@ -236,6 +254,38 @@ footer p{font-size:.9rem}
   </section>
 
   <section class="tint">
+    <div class="wrap">
+      <div class="form-card">
+        <h2>Send us a message</h2>
+        <p>Fill out the form below and we'll get back to you as soon as we can.</p>
+        <div class="tour-note"><span aria-hidden="true">🌸</span> All tours can be scheduled from 4:00–6:00 PM.</div>
+        <form class="contact-form" id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <div class="form-row">
+            <div class="field">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" required>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          <button class="btn btn-primary" type="submit">Send message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section>
     <div class="wrap">
       <div class="contact-grid">
         <div class="contact-card">
@@ -290,6 +340,33 @@ if(btn&&menu){
   menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
     menu.classList.remove('open');btn.setAttribute('aria-expanded','false');
   }));
+}
+
+/* Contact form (Formspree) */
+const form=document.getElementById('contactForm');
+const fstatus=document.getElementById('formStatus');
+if(form&&fstatus){
+  form.addEventListener('submit',async(e)=>{
+    e.preventDefault();
+    fstatus.className='form-status';
+    const sendBtn=form.querySelector('button[type=submit]');
+    const orig=sendBtn.textContent;sendBtn.textContent='Sending…';sendBtn.disabled=true;
+    try{
+      const res=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}});
+      if(res.ok){
+        form.reset();
+        fstatus.textContent="Thank you! Your message has been sent. We'll be in touch soon.";
+        fstatus.classList.add('ok');
+      }else{
+        const data=await res.json().catch(()=>({}));
+        fstatus.textContent=(data.errors&&data.errors.map(x=>x.message).join(', '))||'Sorry, something went wrong. Please call or text us at 917-436-2244.';
+        fstatus.classList.add('err');
+      }
+    }catch{
+      fstatus.textContent='Sorry, something went wrong. Please call or text us at 917-436-2244.';
+      fstatus.classList.add('err');
+    }finally{sendBtn.textContent=orig;sendBtn.disabled=false;}
+  });
 }
 
 </script>
