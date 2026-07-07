@@ -48,10 +48,9 @@ header{
   border-bottom:1px solid rgba(58,50,48,.06);
 }
 .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
-.brand{display:flex;align-items:center;gap:.6rem;font-size:1.35rem;color:var(--ink);text-decoration:none}
-.brand .dot{width:38px;height:38px;border-radius:50%;background:
-  radial-gradient(circle at 30% 30%,var(--sun),var(--coral) 70%);
-  box-shadow:0 4px 12px rgba(233,106,74,.35);flex:none}
+.brand{display:flex;align-items:center;gap:.6rem;font-size:1.55rem;color:var(--ink);text-decoration:none}
+.brand .house{height:52px;width:auto;display:block}
+footer .brand .house{height:46px}
 .brand small{display:block;font-family:'Nunito';font-weight:600;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sky-deep)}
 nav ul{display:flex;gap:.35rem;list-style:none;align-items:center}
 nav a{
@@ -205,7 +204,7 @@ footer p{font-size:.9rem}
 <header>
   <div class="wrap nav">
     <a class="brand" href="index.html">
-      <span class="dot" aria-hidden="true"></span>
+      <img class="house" src="house.avif" alt="" aria-hidden="true">
       <span>Morah Jordana's<small>Schoolhouse · Riverdale</small></span>
     </a>
     <button class="menu-btn" aria-label="Menu" aria-expanded="false">
@@ -285,7 +284,7 @@ footer p{font-size:.9rem}
 
 <footer>
   <div class="wrap">
-    <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span> Morah Jordana's Schoolhouse</a>
+    <a class="brand" href="index.html"><img class="house" src="house.avif" alt="" aria-hidden="true"> Morah Jordana's Schoolhouse</a>
     <nav>
       <a href="about.html">About</a>
       <a href="approach.html">Our Approach</a>
